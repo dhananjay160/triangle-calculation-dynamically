@@ -10,7 +10,7 @@ app.use(
   helmet.contentSecurityPolicy({
     directives: {
       defaultSrc: ["'self'"],
-      connectSrc: ["'self'", "http://localhost:5000"],
+      connectSrc: ["'self'"], // localhost removed
       scriptSrc: ["'self'", "'unsafe-inline'"],
       styleSrc: ["'self'", "'unsafe-inline'"],
       imgSrc: ["'self'", "data:"],
@@ -18,14 +18,15 @@ app.use(
   })
 );
 
-// Serve static HTML
+// Serve static HTML from 'public' folder
 app.use(express.static(path.join(__dirname, "public")));
 
+// Prevent GET on /calculate
 app.get("/calculate", (req, res) => {
   res.status(405).send("Use POST method instead of GET");
 });
 
-// API endpoint for calculation
+// POST endpoint for calculation
 app.post("/calculate", (req, res) => {
   let { ab, bc, ac } = req.body;
 
@@ -44,5 +45,7 @@ app.post("/calculate", (req, res) => {
   res.json({ ab, bc, ac, secC, cotA, result });
 });
 
-const PORT = 5000;
+// Use Render's assigned PORT or 5000 locally
+const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+

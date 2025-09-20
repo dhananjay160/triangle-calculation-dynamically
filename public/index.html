@@ -290,12 +290,13 @@
   </div>
 
   <!-- JS -->
-  <script>
+<script>
 async function calculate() {
   const ac = Number(document.getElementById("ac").value);
   const bc = Number(document.getElementById("bc").value);
   const ab = Math.sqrt(ac**2 - bc**2); // Compute missing side
-  const response = await fetch("http://localhost:5000/calculate", {
+
+  const response = await fetch("/calculate", {  // <-- relative URL
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ ab, bc, ac }),
@@ -317,27 +318,21 @@ async function calculate() {
   document.querySelector(".ab-label").innerText = data.ab.toFixed(3) + " cm";
   document.querySelector(".bc-label").innerText = data.bc + " cm";
   document.querySelector(".ac-label").innerText = data.ac + " cm";
-
   document.querySelector(".answer-box").innerText = data.result;
 
-  // Update fractions with unique IDs
   document.getElementById("sec-numerator").innerText = ac;
   document.getElementById("sec-denominator").innerText = bc;
   document.getElementById("cot-numerator").innerText = ab.toFixed(3);
   document.getElementById("cot-denominator").innerText = bc;
 
-  // Update AC - BC and AC² - BC² = AB²
   const diff = ac - bc;
   const diffSquared = `${ac}² - ${bc}² = ${ab.toFixed(3)}²`;
   document.getElementById("diff-text").innerText = `${ac} - ${bc} = ${diff.toFixed(3)}`;
   document.getElementById("diff-squared-text").innerText = diffSquared;
 
-  // Update Pythagorean triplet text dynamically
-document.getElementById("triplet-text").innerText = `${ab.toFixed(3)}, ${bc}, ${ac} is a Pythagorean triplet`;
-
+  document.getElementById("triplet-text").innerText = `${ab.toFixed(3)}, ${bc}, ${ac} is a Pythagorean triplet`;
 }
 
-// Event listener
 document.getElementById("calculateBtn").addEventListener("click", (e) => {
   e.preventDefault();
   calculate();
